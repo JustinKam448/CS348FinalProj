@@ -1,0 +1,28 @@
+| Table           | Column(s)                     | Purpose / Query Benefit               |
+| --------------- | ----------------------------- | ------------------------------------- |
+| Recipes         | Dish_Name(50)                 | Recipe search by name                 |
+| Recipes         | Cooking_Time                  | Filter by cooking time                |
+| Recipes         | Ratings                       | Filter by rating                      |
+| Recipes         | Last_Cooked                   | Filter by last cooked date            |
+| Recipes         | Calories                      | Filter by calorie count               |
+| Ingredients     | Ingredient_Name(50)           | Search ingredients by name            |
+| Junction_Rel    | Recipe_Ref                    | Lookup ingredients of a recipe        |
+| Junction_Rel    | Ingredient_Ref                | Lookup recipes that use an ingredient |
+| Recipe_Tag_Link | Recipe_ID / Tag_ID (optional) | Efficient tag filtering               |
+
+CREATE INDEX idx_recipes_name ON Recipes(Dish_Name(50));
+Example Query:
+EXPLAIN SELECT * FROM Recipes
+WHERE Recipes.Dish_Name = "%
+
+
+CREATE INDEX idx_recipes_cookingtime ON Recipes(Cooking_Time);
+CREATE INDEX idx_recipes_ratings ON Recipes(Ratings);
+CREATE INDEX idx_recipes_lastcooked ON Recipes(Last_Cooked);
+CREATE INDEX idx_recipes_calories ON Recipes(Calories);
+
+CREATE INDEX idx_ingredient_name ON Ingredients(Ingredient_Name(50));
+CREATE INDEX idx_ingredient_expiration ON Ingredients(Expiration_Date);
+
+CREATE INDEX idx_junction_recipe ON Junction_Rel(Recipe_Ref);
+CREATE INDEX idx_junction_ingredient ON Junction_Rel(Ingredient_Ref);

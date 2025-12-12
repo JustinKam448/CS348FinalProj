@@ -1,0 +1,19 @@
+$mysqli->begin_transaction();
+
+try {
+    // Lock ingredients row to prevent others from changing it
+    SELECT Count_Num FROM Ingredients WHERE Ingredient_ID = ? FOR UPDATE;
+
+    // Deduct ingredient quantities
+    UPDATE Ingredients SET Count_Num = Count_Num - ? WHERE Ingredient_ID = ?;
+
+    // Record the cooking
+    INSERT INTO Cook_History(User_ID, Recipe_ID, Cooked_Date) VALUES (?, ?, NOW());
+
+    // Update last cooked date
+    UPDATE Recipes SET Last_Cooked = NOW() WHERE Recipe_ID = ?;
+
+    $mysqli->commit();
+} catch (Exception $e) {
+    $mysqli->rollback();
+}
